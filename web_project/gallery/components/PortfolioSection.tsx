@@ -3,7 +3,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Meteors } from "@/components/ui/meteors";
 import { TiltCard } from "@/components/TiltCard";
 import { Device3DMockup } from "@/components/Device3DMockup";
 import {
@@ -576,7 +575,7 @@ export function PortfolioSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#F81020]/40 bg-[#0A0A0C]/80 backdrop-blur-md text-xs font-bold tracking-widest text-[#F81020] uppercase mb-4 shadow-[0_0_20px_rgba(248,16,32,0.2)]">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#F81020]/40 bg-[#111113] text-xs font-bold tracking-widest text-[#F81020] uppercase mb-4 shadow-[0_0_20px_rgba(248,16,32,0.2)]">
             <Sparkles className="w-4 h-4 text-[#F81020]" />
             <span>Portafolio Antigravity 3D • Zee Palm Labs Style</span>
           </div>
@@ -603,7 +602,7 @@ export function PortfolioSection() {
               placeholder="Buscar por tecnología (Flutter, Next.js, AI Agent, CRM)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0A0A0C]/90 border border-[#2A2A31] focus:border-[#F81020] text-[#F4F2EE] placeholder-[#F4F2EE]/40 text-sm rounded-xl pl-11 pr-4 py-3.5 outline-none transition-all duration-200 shadow-inner backdrop-blur-md"
+              className="w-full bg-[#111113] border border-[#2A2A31] focus:border-[#F81020] text-[#F4F2EE] placeholder-[#F4F2EE]/40 text-sm rounded-xl pl-11 pr-4 py-3.5 outline-none transition-all duration-200 shadow-inner"
             />
             {searchQuery && (
               <button
@@ -698,31 +697,22 @@ export function PortfolioSection() {
                   <TiltCard
                     onClick={() => setSelectedProject(project)}
                     dataCursorText="3D VIEW"
-                    maxTilt={16}
-                    className="group h-full bg-[#0A0A0C]/90 border border-[#2A2A31] hover:border-[#F81020]/70 rounded-3xl p-6 flex flex-col justify-between transition-colors duration-300 hover:shadow-[0_25px_60px_rgba(248,16,32,0.25)] cursor-pointer overflow-hidden backdrop-blur-xl"
+                    className="group h-full bg-[#111113] border border-[#2A2A31] hover:border-[#F81020]/70 rounded-3xl p-6 flex flex-col justify-between transition-colors duration-300 hover:shadow-[0_25px_60px_rgba(248,16,32,0.25)] cursor-pointer overflow-hidden"
                   >
-                    {/* Meteors Overlay for Featured Cards */}
-                    {project.featured && (
-                      <div className="absolute inset-0 opacity-20 pointer-events-none">
-                        <Meteors number={4} />
-                      </div>
-                    )}
-
                     <div>
-                      {/* Top Bar Badges with Floating 3D Z-Depth (translateZ 40px) */}
+                      {/* Top Bar Badges */}
                       <div
                         className="flex items-center justify-between gap-2 mb-4"
-                        style={{ transform: "translateZ(40px)", transformStyle: "preserve-3d" }}
                       >
-                        <span className="text-[11px] font-black tracking-wider text-[#F81020] uppercase bg-[#F81020]/15 border border-[#F81020]/30 px-3 py-1 rounded-full backdrop-blur-md shadow-[0_0_15px_rgba(248,16,32,0.3)]">
+                        <span className="text-[11px] font-black tracking-wider text-[#F81020] uppercase bg-[#F81020]/15 border border-[#F81020]/30 px-3 py-1 rounded-full shadow-[0_0_15px_rgba(248,16,32,0.3)]">
                           {project.badge}
                         </span>
-                        <span className="text-[11px] font-bold text-[#FFFFFF] bg-[#2A2A31]/80 border border-white/10 px-2.5 py-1 rounded-md backdrop-blur-md">
+                        <span className="text-[11px] font-bold text-[#FFFFFF] bg-[#2A2A31] border border-white/10 px-2.5 py-1 rounded-md">
                           {project.metrics}
                         </span>
                       </div>
 
-                      {/* 3D Device Screen Mockup with High-res UI Image (translateZ 25px) */}
+                      {/* 3D Device Screen Mockup with High-res UI Image */}
                       <div className="mb-5">
                         <Device3DMockup
                           category={project.category}
@@ -732,10 +722,9 @@ export function PortfolioSection() {
                         />
                       </div>
 
-                      {/* Icon & Title Header (translateZ 20px) */}
+                      {/* Icon & Title Header */}
                       <div
                         className="flex items-start gap-3.5 mb-3"
-                        style={{ transform: "translateZ(20px)", transformStyle: "preserve-3d" }}
                       >
                         <div className="w-11 h-11 rounded-xl bg-[#2A2A31]/70 border border-[#2A2A31] group-hover:border-[#F81020]/60 group-hover:bg-[#F81020]/20 flex items-center justify-center shrink-0 transition-all duration-300 shadow-md">
                           <CardIcon className="w-5 h-5 text-[#F81020]" />
@@ -750,10 +739,9 @@ export function PortfolioSection() {
                         </div>
                       </div>
 
-                      {/* Description (translateZ 15px) */}
+                      {/* Description */}
                       <p
                         className="text-sm text-[#F4F2EE]/75 leading-relaxed mb-4"
-                        style={{ transform: "translateZ(15px)", transformStyle: "preserve-3d" }}
                       >
                         {project.description}
                       </p>
@@ -761,7 +749,6 @@ export function PortfolioSection() {
                       {/* Architecture features checklist */}
                       <ul
                         className="space-y-1.5 mb-5 border-t border-[#2A2A31]/60 pt-3.5"
-                        style={{ transform: "translateZ(15px)", transformStyle: "preserve-3d" }}
                       >
                         {project.features.map((feat, i) => (
                           <li key={i} className="flex items-center gap-2 text-xs text-[#F4F2EE]/85">
