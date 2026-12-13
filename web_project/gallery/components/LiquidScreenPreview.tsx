@@ -16,6 +16,8 @@ export function LiquidScreenPreview({
   image,
 }: LiquidScreenPreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isVisibleRef = useRef(true);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -33,7 +35,21 @@ export function LiquidScreenPreview({
     };
     updateSize();
 
+    // IntersectionObserver to pause rendering when not visible
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
+        });
+      },
+      { threshold: 0 }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
     const render = () => {
+      animationFrameId = requestAnimationFrame(render);
+      if (!isVisibleRef.current) return; // Skip rendering if not visible
+
       time += 0.03;
       const w = canvas.width;
       const h = canvas.height;
@@ -87,16 +103,17 @@ export function LiquidScreenPreview({
         ctx.lineTo(w * 0.9, h * 0.5 + Math.cos(time) * 20);
         ctx.stroke();
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
     render();
-    return () => cancelAnimationFrame(animationFrameId);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrameId);
+    };
   }, [category]);
 
   return (
-    <div className="relative w-full h-48 rounded-xl overflow-hidden border border-[#2A2A31] bg-[#0A0A0C] group-hover:border-[#F81020]/60 transition-colors shadow-inner">
+    <div ref={containerRef} className="relative w-full h-48 rounded-xl overflow-hidden border border-[#2A2A31] bg-[#0A0A0C] group-hover:border-[#F81020]/60 transition-colors shadow-inner">
       {/* High-fidelity Unsplash Mobile UI Mockup Image */}
       {image && (
         <img

@@ -103,7 +103,7 @@ export function HeroReveal() {
 
       {/* Meteors */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <Meteors number={18} />
+        <Meteors number={8} />
       </div>
 
       <div className="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center gap-7">

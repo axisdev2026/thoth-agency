@@ -6,6 +6,7 @@ import * as THREE from "three";
 export function Hero3DCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isVisibleRef = useRef(true);
 
   useEffect(() => {
     if (!canvasRef.current || !containerRef.current) return;
@@ -31,7 +32,7 @@ export function Hero3DCanvas() {
       powerPreference: "high-performance",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+    renderer.setPixelRatio(1); // Force pixel ratio to 1 for max performance
 
     // 4. Lighting (Optimized: 1 ambient, 1 directional, 1 point light)
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
@@ -85,8 +86,8 @@ export function Hero3DCanvas() {
     const tStemGeo = new THREE.BoxGeometry(0.35, 2.0, 0.35);
     const tTopGeo = new THREE.BoxGeometry(1.4, 0.3, 0.3);
 
-    // A. Build Infinity Loop Segments (16 segments for high performance)
-    const numLoopSegments = 16;
+    // A. Build Infinity Loop Segments (reduced for perf)
+    const numLoopSegments = 12;
     for (let i = 0; i < numLoopSegments; i++) {
       const t = (i / numLoopSegments) * Math.PI * 2;
       const scale = 2.2;
@@ -150,7 +151,7 @@ export function Hero3DCanvas() {
     }
 
     // 6. Glowing Energy Core & Orbiting Rings
-    const coreGeometry = new THREE.SphereGeometry(0.5, 16, 16);
+    const coreGeometry = new THREE.SphereGeometry(0.5, 8, 8); // Reduced segments
     const coreMaterial = new THREE.MeshBasicMaterial({
       color: 0xF81020,
       wireframe: true,
@@ -160,7 +161,7 @@ export function Hero3DCanvas() {
     const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
     thothGroup.add(coreMesh);
 
-    const ringGeo = new THREE.TorusGeometry(2.6, 0.015, 12, 60);
+    const ringGeo = new THREE.TorusGeometry(2.6, 0.015, 6, 30); // Reduced segments
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xF81020,
       wireframe: true,
@@ -170,8 +171,8 @@ export function Hero3DCanvas() {
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     scene.add(ringMesh);
 
-    // 7. Floating Dust Particles (Optimized to 35)
-    const particleCount = 35;
+    // 7. Floating Dust Particles (Optimized to 20)
+    const particleCount = 20;
     const particleGeo = new THREE.BufferGeometry();
     const particlePos = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount * 3; i += 3) {
@@ -212,6 +213,17 @@ export function Hero3DCanvas() {
     };
     window.addEventListener("resize", handleResize);
 
+    // IntersectionObserver to pause rendering when not visible
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisibleRef.current = entry.isIntersecting;
+        });
+      },
+      { threshold: 0 }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
     // Optimized Animation Loop (60 FPS stable)
     let animationId: number;
     const clock = new THREE.Clock();
@@ -219,6 +231,8 @@ export function Hero3DCanvas() {
 
     const animate = () => {
       animationId = requestAnimationFrame(animate);
+      if (!isVisibleRef.current) return; // Skip rendering/updating if not visible
+
       const delta = Math.min(clock.getDelta(), 0.1);
       const elapsedTime = clock.getElapsedTime();
 
@@ -256,9 +270,26 @@ export function Hero3DCanvas() {
     animate();
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationId);
+
+      // Cleanup Three.js resources
+      plateGeo.dispose();
+      tStemGeo.dispose();
+      tTopGeo.dispose();
+      coreGeometry.dispose();
+      ringGeo.dispose();
+      particleGeo.dispose();
+
+      chromeMaterial.dispose();
+      thothRedMaterial.dispose();
+      whiteDetailMaterial.dispose();
+      coreMaterial.dispose();
+      ringMat.dispose();
+      particleMat.dispose();
+
       renderer.dispose();
     };
   }, []);
@@ -267,6 +298,7 @@ export function Hero3DCanvas() {
     <div
       ref={containerRef}
       className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-90"
+      style={{ willChange: "opacity" }}
     >
       <canvas ref={canvasRef} className="w-full h-full block" />
     </div>

@@ -163,6 +163,7 @@ export function PinnedPillarsSection() {
               <div
                 key={pillar.number}
                 className="pillar-card w-[88vw] max-w-[650px] shrink-0 h-[70vh] max-h-[550px] rounded-3xl bg-[#0A0A0C] border border-[#2A2A31] p-8 md:p-12 flex flex-col justify-between relative overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.9)] hover:border-[#F81020]/70 transition-colors duration-500"
+                style={{ willChange: "transform, opacity" }}
               >
                 {/* Background Number Watermark */}
                 <span className="absolute -bottom-10 -right-4 text-[160px] md:text-[220px] font-black text-[#2A2A31]/20 select-none pointer-events-none leading-none group-hover:text-[#F81020]/10 transition-colors duration-500">

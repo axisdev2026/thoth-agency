@@ -694,7 +694,7 @@ export function PortfolioSection() {
             {filteredProjects.map((project) => {
               const CardIcon = project.Icon;
               return (
-                <div key={project.id} className="portfolio-card-item">
+                <div key={project.id} className="portfolio-card-item" style={{ willChange: "transform, opacity" }}>
                   <TiltCard
                     onClick={() => setSelectedProject(project)}
                     dataCursorText="3D VIEW"
@@ -704,7 +704,7 @@ export function PortfolioSection() {
                     {/* Meteors Overlay for Featured Cards */}
                     {project.featured && (
                       <div className="absolute inset-0 opacity-20 pointer-events-none">
-                        <Meteors number={7} />
+                        <Meteors number={4} />
                       </div>
                     )}
 

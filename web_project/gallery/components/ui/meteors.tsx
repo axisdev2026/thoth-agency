@@ -15,7 +15,7 @@ interface MeteorsProps {
 }
 
 export const Meteors = ({
-  number = 20,
+  number = 10,
   minDelay = 0.2,
   maxDelay = 1.2,
   minDuration = 2,

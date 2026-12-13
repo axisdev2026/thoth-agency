@@ -34,7 +34,7 @@ export default function ThothLandingPage() {
       className: "col-span-3 lg:col-span-2 bg-[#0A0A0C] border border-[#2A2A31] text-[#F4F2EE]",
       background: (
         <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <Meteors number={10} />
+          <Meteors number={5} />
         </div>
       ),
     },
@@ -69,7 +69,7 @@ export default function ThothLandingPage() {
       className: "col-span-3 lg:col-span-2 bg-[#0A0A0C] border border-[#2A2A31] text-[#F4F2EE]",
       background: (
         <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <Meteors number={8} />
+          <Meteors number={4} />
         </div>
       ),
     },
@@ -99,7 +99,7 @@ export default function ThothLandingPage() {
           {/* Ambient Background Particles */}
           <Particles
             className="absolute inset-0 z-0 pointer-events-none opacity-40"
-            quantity={130}
+            quantity={15}
             color="#F81020"
             size={0.6}
             staticity={25}

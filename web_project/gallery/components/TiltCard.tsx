@@ -45,6 +45,7 @@ export function TiltCard({
       transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`,
       transformStyle: "preserve-3d",
       transition: "transform 0.1s cubic-bezier(0.25, 1, 0.5, 1)",
+      willChange: "transform",
     });
 
     setGlareStyle({
@@ -59,6 +60,7 @@ export function TiltCard({
       transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
       transformStyle: "preserve-3d",
       transition: "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)",
+      willChange: "transform",
     });
     setGlareStyle({
       opacity: 0,
