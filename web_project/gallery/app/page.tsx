@@ -3,12 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { CustomCursor } from "@/components/CustomCursor";
 import { HeroReveal } from "@/components/HeroReveal";
 import { PinnedPillarsSection } from "@/components/PinnedPillarsSection";
 import { PortfolioSection } from "@/components/PortfolioSection";
-import { Particles } from "@/components/ui/particles";
-import { Meteors } from "@/components/ui/meteors";
 import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
 import { TransformersHaloIntro } from "@/components/TransformersHaloIntro";
 import {
@@ -33,9 +30,7 @@ export default function ThothLandingPage() {
       Icon: Code,
       className: "col-span-3 lg:col-span-2 bg-[#0A0A0C] border border-[#2A2A31] text-[#F4F2EE]",
       background: (
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <Meteors number={5} />
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2A2A31]/20 to-transparent pointer-events-none" />
       ),
     },
     {
@@ -68,9 +63,7 @@ export default function ThothLandingPage() {
       Icon: Workflow,
       className: "col-span-3 lg:col-span-2 bg-[#0A0A0C] border border-[#2A2A31] text-[#F4F2EE]",
       background: (
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <Meteors number={4} />
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#2A2A31]/20 to-transparent pointer-events-none" />
       ),
     },
     {
@@ -93,18 +86,6 @@ export default function ThothLandingPage() {
 
       <SmoothScroll>
         <div className="min-h-screen bg-[#0A0A0C] text-[#FFFFFF] font-sans selection:bg-[#F81020] selection:text-[#FFFFFF] relative overflow-hidden">
-          {/* Custom Magnetic Cursor */}
-          <CustomCursor />
-
-          {/* Ambient Background Particles */}
-          <Particles
-            className="absolute inset-0 z-0 pointer-events-none opacity-40"
-            quantity={15}
-            color="#F81020"
-            size={0.6}
-            staticity={25}
-          />
-
           {/* Navigation Bar */}
           <header className="sticky top-0 z-40 backdrop-blur-md bg-[#0A0A0C]/80 border-b border-[#2A2A31]">
             <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">

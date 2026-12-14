@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Sparkles, Terminal } from "lucide-react";
 import Image from "next/image";
+import { Hero3DCanvas } from "./Hero3DCanvas";
 
 interface TransformersHaloIntroProps {
   onComplete: () => void;
@@ -164,14 +165,7 @@ export function TransformersHaloIntro({ onComplete }: TransformersHaloIntroProps
             <div className="absolute inset-x-0 h-2 bg-gradient-to-r from-transparent via-[#F81020] to-transparent animate-[pulse_1.5s_infinite] shadow-[0_0_20px_#F81020]" />
           </div>
 
-          <Image
-            src="/thoth-logo.png"
-            alt="THOTH Official Logo"
-            width={280}
-            height={90}
-            priority
-            className="object-contain drop-shadow-[0_0_25px_rgba(248,16,32,0.8)] filter contrast-125"
-          />
+          <Hero3DCanvas />
         </div>
 
         {/* Exact Subtitle Required */}

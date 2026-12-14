@@ -23,7 +23,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: 2,
-        smoothTouch: false,
+
       });
 
       lenisRef.current = lenis;
