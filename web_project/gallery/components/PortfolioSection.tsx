@@ -545,19 +545,23 @@ export function PortfolioSection() {
     if (!cards || cards.length === 0) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 50, rotateX: -12, scale: 0.94 },
-        {
-          opacity: 1,
-          y: 0,
-          rotateX: 0,
-          scale: 1,
-          duration: 0.65,
-          stagger: 0.07,
-          ease: "power3.out",
-        }
-      );
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 90%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -697,7 +701,7 @@ export function PortfolioSection() {
                   <TiltCard
                     onClick={() => setSelectedProject(project)}
                     dataCursorText="3D VIEW"
-                    className="group h-full bg-[#111113] border border-[#2A2A31] hover:border-[#F81020]/70 rounded-3xl p-6 flex flex-col justify-between transition-colors duration-300 hover:shadow-[0_25px_60px_rgba(248,16,32,0.25)] cursor-pointer overflow-hidden"
+                    className="group h-full bg-black/20 backdrop-blur-md border border-[#2A2A31] hover:border-[#F81020]/70 rounded-3xl p-6 flex flex-col justify-between transition-colors duration-300 hover:shadow-[0_25px_60px_rgba(248,16,32,0.25)] cursor-pointer overflow-hidden"
                   >
                     <div>
                       {/* Top Bar Badges */}

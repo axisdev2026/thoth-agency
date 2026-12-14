@@ -13,7 +13,7 @@ interface Device3DMockupProps {
 export function Device3DMockup({ category, badge, name, image }: Device3DMockupProps) {
   return (
     <div
-      className="relative w-full rounded-2xl bg-[#0A0A0C]/90 p-2.5 border border-[#2A2A31] group-hover:border-[#F81020]/60 shadow-[0_20px_40px_rgba(0,0,0,0.9),0_0_25px_rgba(248,16,32,0.15)] transition-all duration-300"
+      className="relative w-full rounded-2xl bg-black/20 backdrop-blur-md p-2.5 border border-[#2A2A31] group-hover:border-[#F81020]/60 shadow-[0_20px_40px_rgba(0,0,0,0.9),0_0_25px_rgba(248,16,32,0.15)] transition-all duration-300"
       style={{
         transform: "translateZ(25px)",
         transformStyle: "preserve-3d",
