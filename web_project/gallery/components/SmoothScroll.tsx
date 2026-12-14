@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
-  const tickerRef = useRef<((time: number) => void) | null>(null);
+  const reqIdRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -23,29 +23,34 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: 2,
-
       });
 
       lenisRef.current = lenis;
 
       lenis.on("scroll", ScrollTrigger.update);
 
-      const updateTicker = (time: number) => {
-        lenis.raf(time * 1000);
+      // Clean requestAnimationFrame loop for Lenis
+      const raf = (time: number) => {
+        lenis.raf(time);
+        reqIdRef.current = requestAnimationFrame(raf);
       };
 
-      tickerRef.current = updateTicker;
+      reqIdRef.current = requestAnimationFrame(raf);
 
-      gsap.ticker.add(updateTicker);
+      // Sync GSAP ticker to avoid double updates/lags
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
       gsap.ticker.lagSmoothing(0);
     }
 
     return () => {
       if (lenisRef.current) {
-        if (tickerRef.current) gsap.ticker.remove(tickerRef.current);
+        if (reqIdRef.current !== null) {
+          cancelAnimationFrame(reqIdRef.current);
+        }
         lenisRef.current.destroy();
         lenisRef.current = null;
-        tickerRef.current = null;
       }
     };
   }, []);

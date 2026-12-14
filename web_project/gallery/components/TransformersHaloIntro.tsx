@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Sparkles, Terminal } from "lucide-react";
-import Image from "next/image";
 import { Hero3DCanvas } from "./Hero3DCanvas";
 
 interface TransformersHaloIntroProps {

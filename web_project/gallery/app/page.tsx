@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { HeroReveal } from "@/components/HeroReveal";
 import { PinnedPillarsSection } from "@/components/PinnedPillarsSection";
@@ -90,14 +89,7 @@ export default function ThothLandingPage() {
           <header className="sticky top-0 z-40 backdrop-blur-md bg-[#0A0A0C]/80 border-b border-[#2A2A31]">
             <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Image
-                  src="/thoth-logo.png"
-                  alt="THOTH Official Logo"
-                  width={150}
-                  height={45}
-                  priority
-                  className="object-contain drop-shadow-[0_0_18px_rgba(248,16,32,0.6)]"
-                />
+                <span className="text-2xl font-black text-[#F4F2EE] tracking-[0.2em] drop-shadow-[0_0_18px_rgba(248,16,32,0.6)]">THOTH</span>
               </div>
               <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#F4F2EE]/80">
                 <a href="#servicios" className="hover:text-[#F81020] transition-colors">Servicios</a>
@@ -232,13 +224,7 @@ class ThothOperationSystem {
           <footer className="py-12 px-6 border-t border-[#2A2A31] bg-[#0A0A0C] text-sm text-[#F4F2EE]/60">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-3">
-                <Image
-                  src="/thoth-logo.png"
-                  alt="THOTH Official Logo"
-                  width={120}
-                  height={36}
-                  className="object-contain"
-                />
+                <span className="text-xl font-black text-[#F4F2EE] tracking-[0.2em]">THOTH</span>
               </div>
               <p className="text-center md:text-left">
                 © {new Date().getFullYear()} THOTH. BUILD • AUTOMATE • SCALE. Todos los derechos reservados.
